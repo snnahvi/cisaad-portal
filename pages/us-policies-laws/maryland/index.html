@@ -372,8 +372,10 @@
       const yes = v => /^(true|yes|1|✓)$/i.test(v);
       const GROUPS = [
          { name: "Enacted", id: "enacted", heading: "Laws in effect", chip: "Laws in effect", intro: "" },
-         { name: "Not passed", id: "not-passed", heading: "Bills that did not pass", chip: "Did not pass",
-           intro: "These bills were introduced but did not become law. Some of their ideas were passed later in new bills, as noted." }
+         {
+            name: "Not passed", id: "not-passed", heading: "Bills that did not pass", chip: "Did not pass",
+            intro: "These bills were introduced but did not become law. Some of their ideas were passed later in new bills, as noted."
+         }
       ];
       /* "Label | address" lines (Other links, Related) -> [label, address] */
       const pairs = s => (s || "").split(/\n+/).map(l => l.trim()).filter(Boolean).map(l => {
@@ -478,7 +480,7 @@
          try {
             const j = JSON.parse(localStorage.getItem("cisaad-jump") || "null");
             localStorage.removeItem("cisaad-jump");
-            if (j && /maryland/i.test(j.path) && Date.now() - j.t < 60000) id = j.hash;
+            if (j && (/maryland/i.test(j.path) || j.path === "/") && Date.now() - j.t < 60000) id = j.hash;
          } catch (e) { }
          if (id) setTimeout(() => goTo(id), 150);
       }
