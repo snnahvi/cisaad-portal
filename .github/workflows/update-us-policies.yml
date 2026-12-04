@@ -1,6 +1,7 @@
 # Copies the US Policies Google Sheet into the repo every hour:
 #   tabs "Resources" + "Sections"            -> pages/us-policies-laws/resources.csv, sections.csv
 #   tabs "Maryland_Bills" + "Maryland_Page"  -> pages/us-policies-laws/maryland/bills.csv, page.csv
+#   tabs "Federal_Bills" + "Federal_Page"    -> pages/us-policies-laws/federal/bills.csv, page.csv
 # You can also run it by hand: GitHub -> Actions -> "Update US policies data" -> Run workflow.
 name: Update US policies data
 
@@ -24,33 +25,27 @@ jobs:
         env:
           BASE: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2suSZ1M0V5ZMXRGAGfeJ0ZSsolg9AOVT8mW8821HnAH1PdCytsKkPYhbazZzhM6h1H67cRsOt9EL-/pub"
         run: |
-          # gid of each tab: Sections, Resources, Maryland_Bills, Maryland_Page
-          for gid in 1692809070 355640421 541540066 1343653608; do
-            curl -sSL --fail "$BASE?gid=$gid&single=true&output=csv" -o /tmp/tab_$gid.csv
-          done
-          # tell the tabs apart by their header row
-          for f in /tmp/tab_*.csv; do
-            header=$(head -n 1 "$f")
-            if   echo "$header" | grep -q "^Section,Order,Heading";    then cp "$f" /tmp/sections.csv
-            elif echo "$header" | grep -q "^Section,Order,Source,Title"; then cp "$f" /tmp/resources.csv
-            elif echo "$header" | grep -q "^Order,Show,Group,Bill";     then cp "$f" /tmp/bills.csv
-            elif echo "$header" | grep -q "^Section,Label,Text,Link";   then cp "$f" /tmp/page.csv
-            else echo "Unexpected header in $f: $header"; exit 1; fi
-          done
-          # safety check: all four tabs must be present
-          for f in resources sections bills page; do
-            [ -s /tmp/$f.csv ] || { echo "Missing tab: $f"; exit 1; }
-          done
-          mkdir -p pages/us-policies-laws/maryland
-          cp /tmp/resources.csv pages/us-policies-laws/resources.csv
-          cp /tmp/sections.csv  pages/us-policies-laws/sections.csv
-          cp /tmp/bills.csv     pages/us-policies-laws/maryland/bills.csv
-          cp /tmp/page.csv      pages/us-policies-laws/maryland/page.csv
+          D=pages/us-policies-laws
+          mkdir -p $D/maryland $D/federal
+          # one line per tab:  gid  file-in-the-repo  start-of-its-header-row (safety check)
+          while read gid file header; do
+            curl -sSL --fail "$BASE?gid=$gid&single=true&output=csv" -o /tmp/tab.csv
+            first=$(head -n 1 /tmp/tab.csv)
+            echo "$first" | grep -q "^$header" || { echo "Unexpected header for gid $gid: $first"; exit 1; }
+            [ -s /tmp/tab.csv ] || { echo "Empty tab: gid $gid"; exit 1; }
+            cp /tmp/tab.csv "$file"
+          done <<'TABS'
+          1692809070 pages/us-policies-laws/sections.csv          Section,Order,Heading
+          355640421  pages/us-policies-laws/resources.csv         Section,Order,Source,Title
+          541540066  pages/us-policies-laws/maryland/bills.csv    Order,Show,Group,Bill,Year
+          1343653608 pages/us-policies-laws/maryland/page.csv     Section,Label,Text,Link
+          1892616152 pages/us-policies-laws/federal/bills.csv     Order,Show,Group,Bill,Number
+          1612968770 pages/us-policies-laws/federal/page.csv      Section,Label,Text,Link
+          TABS
 
       - name: Save if changed
         run: |
-          FILES="pages/us-policies-laws/resources.csv pages/us-policies-laws/sections.csv pages/us-policies-laws/maryland/bills.csv pages/us-policies-laws/maryland/page.csv"
-          git add $FILES
+          git add pages/us-policies-laws/*.csv pages/us-policies-laws/maryland/*.csv pages/us-policies-laws/federal/*.csv
           if git diff --cached --quiet; then
             echo "No changes in the sheet."
           else
