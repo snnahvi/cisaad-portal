@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>Deepfake Policy Resources – CISAAD</title>
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="../../../assets/umbc.css">
+   <style>
+      * {
+         box-sizing: border-box
+      }
+
+      html {
+         scroll-behavior: smooth
+      }
+
+      body {
+         margin: 0;
+         background: #fff;
+         color: #000;
+         font-family: Inter, Arial, sans-serif
+      }
+
+      .wrap {
+         max-width: 900px;
+         margin: 0 auto;
+         padding: 4px 4px 24px
+      }
+
+      /* summary at the top */
+      .lead {
+         margin: 4px 0 6px;
+         font-size: 15.5px;
+         line-height: 1.55;
+         font-weight: 500
+      }
+
+      .lead a {
+         color: var(--teal);
+         font-weight: 600;
+         text-decoration: none
+      }
+
+      .lead a:hover {
+         text-decoration: underline
+      }
+
+      .checked {
+         margin: 0 0 16px;
+         font-size: 12.5px;
+         color: var(--dgray);
+         font-style: italic
+      }
+
+      /* jump links (same look as the main page) */
+      #top {
+         border-top: 1px solid var(--lgray);
+         border-bottom: 1px solid var(--lgray);
+         padding: 10px 0;
+         margin-bottom: 22px
+      }
+
+      .chips {
+         display: flex;
+         flex-wrap: wrap;
+         justify-content: center;
+         gap: 8px
+      }
+
+      .chips a {
+         display: inline-flex;
+         align-items: center;
+         gap: 6px;
+         font-size: 13px;
+         font-weight: 600;
+         color: #000;
+         text-decoration: none;
+         border: 1px solid var(--lgray);
+         border-radius: 999px;
+         padding: 6px 12px;
+         background: #fff
+      }
+
+      .chips a:hover {
+         border-color: #000
+      }
+
+      .chips small {
+         font-weight: 500;
+         color: var(--dgray)
+      }
+
+      section {
+         margin-bottom: 30px
+      }
+
+      h2 {
+         display: inline-block;
+         margin: 0 0 8px;
+         font-size: 20px;
+         padding-bottom: 5px;
+         border-bottom: 3px solid var(--gold)
+      }
+
+      h2 small {
+         font-size: 13px;
+         font-weight: 500;
+         color: var(--dgray)
+      }
+
+      .intro {
+         font-size: 14px;
+         line-height: 1.55;
+         margin: 0 0 14px
+      }
+
+      /* one bill */
+      .bill {
+         border: 1px solid var(--lgray);
+         border-left: 4px solid var(--gold);
+         border-radius: 4px;
+         padding: 14px 16px;
+         margin-bottom: 12px;
+         scroll-margin-top: 10px;
+         transition: box-shadow .4s, background .4s
+      }
+
+      .bill.np {
+         border-left-color: var(--lgray)
+      }
+
+      .bill.hit {
+         background: #fffaf0;
+         box-shadow: 0 0 0 3px var(--gold)
+      }
+
+      .tags {
+         display: flex;
+         flex-wrap: wrap;
+         gap: 5px;
+         margin-bottom: 8px
+      }
+
+      .yr {
+         background: #000;
+         color: var(--gold);
+         font-size: 11px;
+         font-weight: 700;
+         border-radius: 999px;
+         padding: 2px 8px
+      }
+
+      .st,
+      .tag {
+         display: inline-block;
+         font-size: 11px;
+         font-weight: 600;
+         border-radius: 999px;
+         padding: 2px 8px
+      }
+
+      .st.law {
+         background: var(--teal);
+         color: #fff
+      }
+
+      .st.cong {
+         border: 1px solid var(--gold);
+         color: #000
+      }
+
+      .st.np {
+         background: #eee;
+         color: var(--dgray)
+      }
+
+      summary small {
+         font-weight: 400;
+         color: var(--dgray)
+      }
+
+      .tag {
+         border: 1px solid var(--lgray);
+         color: var(--dgray);
+         font-weight: 500
+      }
+
+      h3 {
+         margin: 0;
+         font-size: 17px;
+         line-height: 1.3
+      }
+
+      .title {
+         margin: 3px 0 0;
+         font-size: 13.5px;
+         color: var(--dgray);
+         font-style: italic
+      }
+
+      .sum {
+         margin: 10px 0;
+         font-size: 14px;
+         line-height: 1.5
+      }
+
+      .facts {
+         display: grid;
+         grid-template-columns: max-content 1fr;
+         gap: 4px 12px;
+         margin: 0 0 10px;
+         font-size: 13px;
+         line-height: 1.45
+      }
+
+      .facts dt {
+         font-weight: 600
+      }
+
+      .facts dd {
+         margin: 0
+      }
+
+      .facts a,
+      .rel a,
+      .links a,
+      .help a {
+         color: var(--teal);
+         font-weight: 600;
+         text-decoration: none
+      }
+
+      .facts a:hover,
+      .rel a:hover,
+      .links a:hover,
+      .help a:hover {
+         text-decoration: underline
+      }
+
+      .rel {
+         margin: 0 0 10px;
+         padding: 0;
+         list-style: none;
+         font-size: 13px
+      }
+
+      .rel li:before {
+         content: "↪ ";
+         color: var(--dgray)
+      }
+
+      details {
+         margin: 0 0 8px;
+         border: 1px solid var(--lgray);
+         border-radius: 4px
+      }
+
+      summary {
+         cursor: pointer;
+         padding: 7px 10px;
+         font-size: 13px;
+         font-weight: 600;
+         background: #fafafa
+      }
+
+      details[open] summary {
+         border-bottom: 1px solid var(--lgray)
+      }
+
+      details .txt {
+         padding: 8px 12px;
+         font-size: 13px;
+         line-height: 1.55
+      }
+
+      details .txt p {
+         margin: 0 0 8px
+      }
+
+      details .txt p:last-child {
+         margin: 0
+      }
+
+      .links {
+         display: flex;
+         flex-wrap: wrap;
+         gap: 6px 14px;
+         margin-top: 10px;
+         font-size: 12.5px
+      }
+
+      .totop {
+         display: block;
+         text-align: right;
+         font-size: 12px;
+         color: var(--teal);
+         margin-top: 8px
+      }
+
+      .help {
+         border: 1px solid var(--lgray);
+         border-radius: 4px;
+         padding: 12px 16px;
+         font-size: 13.5px;
+         line-height: 1.55
+      }
+
+      .help dl {
+         margin: 0
+      }
+
+      .help dt {
+         font-weight: 600;
+         margin-top: 8px
+      }
+
+      .help dt:first-child {
+         margin-top: 0
+      }
+
+      .help dd {
+         margin: 2px 0 0
+      }
+
+      .credits {
+         font-size: 12.5px;
+         color: var(--dgray);
+         font-style: italic;
+         line-height: 1.6
+      }
+
+      .credits p {
+         margin: 0
+      }
+
+      .credits a {
+         color: var(--teal);
+         font-style: normal;
+         font-weight: 600;
+         text-decoration: none
+      }
+
+      .err {
+         font-size: 14px;
+         color: var(--dgray);
+         text-align: center;
+         padding: 30px
+      }
+
+      @media (max-width:500px) {
+         .facts {
+            grid-template-columns: 1fr
+         }
+
+         .facts dd {
+            margin-bottom: 4px
+         }
+      }
+   </style>
+</head>
+
+<body>
+   <div id="page"></div>
+   <div class="wrap">
+      <div id="head"></div>
+      <nav id="top">
+         <div class="chips" id="chips"></div>
+      </nav>
+      <main id="content">
+         <p class="err">Loading…</p>
+      </main>
+   </div>
+   <script src="../../../assets/sheet.js"></script>
+   <script>
+      /* Data comes from the Google Sheet (tabs Other_Details + Other_Page), copied into
+         details.csv and page.csv by the GitHub workflow. Only rows with Show = TRUE appear.
+         Sections and their order come from the "Section" rows of Other_Page.
+         Each entry gets id = section-name-order (e.g. agency-programs-2), so links like
+         ...#agency-programs-2 open that entry. */
+      const yes = v => /^(true|yes|1|✓)$/i.test(v);
+      const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      /* "Label | address" lines (Other links) -> [label, address] */
+      const pairs = s => (s || "").split(/\n+/).map(l => l.trim()).filter(Boolean).map(l => {
+         const i = l.lastIndexOf("|"); return i < 0 ? [l, ""] : [l.slice(0, i).trim(), l.slice(i + 1).trim()];
+      });
+      const ext = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+      const paras = s => s.split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join("");
+
+      function item(r) {
+         const tags = (r.Type ? `<span class="tag">${esc(r.Type)}</span>` : "") +
+            (r.Date ? `<span class="tag">${esc(r.Date)}</span>` : "") +
+            (r.Status ? `<span class="st cong">${esc(r.Status)}</span>` : "");
+         const links = [];
+         if (r.Link) links.push(ext(r.Link, "Open the original source ↗"));
+         pairs(r["Other links"]).forEach(([t, h]) => { if (h) links.push(ext(h, t)); });
+         return `<article class="bill" id="${slug(r.Section)}-${esc(r.Order)}">` +
+            (tags ? `<div class="tags">${tags}</div>` : "") +
+            `<h3>${esc(r.Title)}</h3>` +
+            (r.Source ? `<p class="title">${esc(r.Source)}</p>` : "") +
+            (r["Plain summary"] ? `<p class="sum">${esc(r["Plain summary"])}</p>` : "") +
+            (r["Full summary"] ? `<details><summary>Full summary <small>(CISAAD)</small></summary><div class="txt">${paras(r["Full summary"])}</div></details>` : "") +
+            (links.length ? `<div class="links">${links.join("")}</div>` : "") +
+            `<a class="totop" href="#page">↑ Back to top</a></article>`;
+      }
+
+      /* draws the page from the two tabs: d = Other_Details, p = Other_Page */
+      let jumped = false;
+      function show([d, p]) {
+         const rows = parseCSV(d).filter(x => yes(x.Show));
+         const page = parseCSV(p);
+         const one = s => (page.find(x => x.Section === s) || {}).Text || "";
+         const many = s => page.filter(x => x.Section === s);
+         if (one("Page title")) document.title = one("Page title") + " – CISAAD";
+         document.getElementById("head").innerHTML = (one("Intro") ? `<p class="lead">${esc(one("Intro"))}</p>` : "") +
+            (one("Last checked") ? `<p class="checked">Last checked: ${esc(one("Last checked"))}</p>` : "");
+
+         let chips = "", html = "";
+         many("Section").forEach(sec => {
+            const items = rows.filter(x => x.Section === sec.Label).sort((a, b) => (+a.Order || 99) - (+b.Order || 99));
+            if (!items.length) return;
+            const id = slug(sec.Label);
+            chips += `<a href="#${id}">${esc(sec.Label)} <small>${items.length}</small></a>`;
+            html += `<section id="${id}"><h2>${esc(sec.Label)} <small>(${items.length})</small></h2>` +
+               (sec.Text ? `<p class="intro">${esc(sec.Text)}</p>` : "") + items.map(item).join("") + `</section>`;
+         });
+         const cred = many("Credits");
+         if (cred.length) html += `<footer class="credits">` +
+            cred.map(c => `<p>${c.Link ? ext(c.Link, c.Text || c.Label) : esc(c.Text)}</p>`).join("") + `</footer>`;
+
+         document.getElementById("chips").innerHTML = chips;
+         document.getElementById("content").innerHTML = html;
+         if (!jumped) { jumped = true; jumpFromCard(); }
+      }
+
+      /* Opening the right entry. The main page saves which card was clicked (localStorage,
+         key "cisaad-jump"), because WordPress cannot pass #… into this iframe.
+         If the page is opened directly (e.g. ...other/#agency-programs-2), the address is used instead. */
+      function goTo(id) {
+         const el = document.getElementById(id); if (!el) return;
+         el.scrollIntoView({ behavior: "smooth", block: "start" });
+         el.classList.add("hit"); setTimeout(() => el.classList.remove("hit"), 2500);
+      }
+      function jumpFromCard() {
+         let id = location.hash.slice(1);
+         try {
+            const j = JSON.parse(localStorage.getItem("cisaad-jump") || "null");
+            if (j && (/other|resource/i.test(j.path) || j.path === "/") && document.getElementById(j.hash) && Date.now() - j.t < 60000) { id = j.hash; localStorage.removeItem("cisaad-jump"); }
+         } catch (e) { }
+         if (id) setTimeout(() => goTo(id), 150);
+      }
+
+      loadSheets({
+         snapshot: ["details.csv", "page.csv"],
+         live: [
+            "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2suSZ1M0V5ZMXRGAGfeJ0ZSsolg9AOVT8mW8821HnAH1PdCytsKkPYhbazZzhM6h1H67cRsOt9EL-/pub?gid=902130500&single=true&output=csv",
+            "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2suSZ1M0V5ZMXRGAGfeJ0ZSsolg9AOVT8mW8821HnAH1PdCytsKkPYhbazZzhM6h1H67cRsOt9EL-/pub?gid=221793045&single=true&output=csv"
+         ],
+         /* the two tabs can arrive in any order: tell them apart by their header row */
+         check: texts => {
+            const d = texts.find(t => /^Section,Order,Show,Title/.test(headerOf(t))), p = texts.find(t => /^Section,Label,Text,Link/.test(headerOf(t)));
+            if (!d || !p) throw new Error("unexpected CSV");
+            return [d, p];
+         },
+         show: show,
+         fail: () => { document.getElementById("content").innerHTML = '<p class="err">Could not load the data. Please try again later.</p>'; }
+      });
+
+      /* Jump links inside the page: the page sits in a tall iframe on WordPress, so normal
+         #links cannot scroll the WordPress page. scrollIntoView() does. */
+      document.addEventListener("click", e => {
+         const a = e.target.closest('a[href^="#"]'); if (!a) return;
+         const id = a.getAttribute("href").slice(1); if (!document.getElementById(id)) return;
+         e.preventDefault();
+         if (id === "page") document.getElementById(id).scrollIntoView({ behavior: "smooth", block: "start" }); else goTo(id);
+      });
+   </script>
+</body>
+
+</html>

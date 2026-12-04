@@ -2,6 +2,7 @@
 #   tabs "Resources" + "Sections"            -> pages/us-policies-laws/resources.csv, sections.csv
 #   tabs "Maryland_Bills" + "Maryland_Page"  -> pages/us-policies-laws/maryland/bills.csv, page.csv
 #   tabs "Federal_Bills" + "Federal_Page"    -> pages/us-policies-laws/federal/bills.csv, page.csv
+#   tabs "Other_Details" + "Other_Page"     -> pages/us-policies-laws/other/details.csv, page.csv
 # You can also run it by hand: GitHub -> Actions -> "Update US policies data" -> Run workflow.
 name: Update US policies data
 
@@ -26,7 +27,7 @@ jobs:
           BASE: "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2suSZ1M0V5ZMXRGAGfeJ0ZSsolg9AOVT8mW8821HnAH1PdCytsKkPYhbazZzhM6h1H67cRsOt9EL-/pub"
         run: |
           D=pages/us-policies-laws
-          mkdir -p $D/maryland $D/federal
+          mkdir -p $D/maryland $D/federal $D/other
           # one line per tab:  gid  file-in-the-repo  start-of-its-header-row (safety check)
           while read gid file header; do
             curl -sSL --fail "$BASE?gid=$gid&single=true&output=csv" -o /tmp/tab.csv
@@ -41,11 +42,13 @@ jobs:
           1343653608 pages/us-policies-laws/maryland/page.csv     Section,Label,Text,Link
           1892616152 pages/us-policies-laws/federal/bills.csv     Order,Show,Group,Bill,Number
           1612968770 pages/us-policies-laws/federal/page.csv      Section,Label,Text,Link
+          902130500  pages/us-policies-laws/other/details.csv     Section,Order,Show,Title
+          221793045  pages/us-policies-laws/other/page.csv        Section,Label,Text,Link
           TABS
 
       - name: Save if changed
         run: |
-          git add pages/us-policies-laws/*.csv pages/us-policies-laws/maryland/*.csv pages/us-policies-laws/federal/*.csv
+          git add pages/us-policies-laws/*.csv pages/us-policies-laws/maryland/*.csv pages/us-policies-laws/federal/*.csv pages/us-policies-laws/other/*.csv
           if git diff --cached --quiet; then
             echo "No changes in the sheet."
           else
