@@ -4,11 +4,11 @@
 <head>
    <meta charset="utf-8">
    <meta name="viewport" content="width=device-width, initial-scale=1">
-   <title>Federal Legislation on Deepfakes – CISAAD</title>
+   <title>US Policies & Laws – CISAAD</title>
    <link rel="preconnect" href="https://fonts.googleapis.com">
    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-   <link rel="stylesheet" href="../../../assets/umbc.css">
+   <link rel="stylesheet" href="../../assets/umbc.css">
    <style>
       * {
          box-sizing: border-box
@@ -31,32 +31,6 @@
          padding: 4px 4px 24px
       }
 
-      /* summary at the top */
-      .lead {
-         margin: 4px 0 6px;
-         font-size: 15.5px;
-         line-height: 1.55;
-         font-weight: 500
-      }
-
-      .lead a {
-         color: var(--teal);
-         font-weight: 600;
-         text-decoration: none
-      }
-
-      .lead a:hover {
-         text-decoration: underline
-      }
-
-      .checked {
-         margin: 0 0 16px;
-         font-size: 12.5px;
-         color: var(--dgray);
-         font-style: italic
-      }
-
-      /* jump links (same look as the main page) */
       #top {
          border-top: 1px solid var(--lgray);
          border-bottom: 1px solid var(--lgray);
@@ -94,16 +68,68 @@
          color: var(--dgray)
       }
 
+      .quote {
+         position: relative;
+         margin: 4px 0 22px;
+         padding: 22px 26px 18px 58px;
+         background: #fafafa;
+         border-radius: 6px
+      }
+
+      .quote:before {
+         content: "\201C";
+         position: absolute;
+         left: 16px;
+         top: 6px;
+         font-family: Georgia, serif;
+         font-size: 64px;
+         line-height: 1;
+         color: var(--gold)
+      }
+
+      .quote p {
+         margin: 0;
+         font-size: 16.5px;
+         line-height: 1.55;
+         font-weight: 500
+      }
+
+      .quote .by {
+         margin-top: 10px;
+         font-size: 13px;
+         font-weight: 400;
+         color: var(--dgray)
+      }
+
+      .quote .by a {
+         color: var(--teal);
+         font-weight: 600;
+         text-decoration: none
+      }
+
+      .quote .by a:hover {
+         text-decoration: underline
+      }
+
       section {
          margin-bottom: 30px
       }
 
       h2 {
          display: inline-block;
-         margin: 0 0 8px;
+         margin: 0 0 14px;
          font-size: 20px;
          padding-bottom: 5px;
          border-bottom: 3px solid var(--gold)
+      }
+
+      h2 a {
+         color: #000;
+         text-decoration: none
+      }
+
+      h2 a:hover {
+         text-decoration: underline
       }
 
       h2 small {
@@ -112,37 +138,32 @@
          color: var(--dgray)
       }
 
+      .grid {
+         display: grid;
+         grid-template-columns: repeat(3, 1fr);
+         gap: 10px
+      }
+
       .intro {
          font-size: 14px;
          line-height: 1.55;
          margin: 0 0 14px
       }
 
-      /* one bill */
-      .bill {
+      .card {
+         display: flex;
+         flex-direction: column;
          border: 1px solid var(--lgray);
          border-left: 4px solid var(--gold);
          border-radius: 4px;
-         padding: 14px 16px;
-         margin-bottom: 12px;
-         scroll-margin-top: 10px;
-         transition: box-shadow .4s, background .4s
-      }
-
-      .bill.np {
-         border-left-color: var(--lgray)
-      }
-
-      .bill.hit {
-         background: #fffaf0;
-         box-shadow: 0 0 0 3px var(--gold)
+         padding: 10px 12px
       }
 
       .tags {
          display: flex;
          flex-wrap: wrap;
          gap: 5px;
-         margin-bottom: 8px
+         margin-bottom: 6px
       }
 
       .yr {
@@ -154,8 +175,32 @@
          padding: 2px 8px
       }
 
-      .st,
-      .tag {
+      .tt {
+         font-size: 13.5px;
+         font-weight: 600;
+         line-height: 1.35
+      }
+
+      .meta {
+         font-size: 12.5px;
+         color: var(--dgray);
+         margin: 4px 0 10px
+      }
+
+      .card>.tt {
+         margin-bottom: 10px
+      }
+
+      .card>.tt:has(+.meta),
+      .card>.tt:has(+.sum) {
+         margin-bottom: 0
+      }
+
+      .meta i {
+         font-style: italic
+      }
+
+      .st {
          display: inline-block;
          font-size: 11px;
          font-weight: 600;
@@ -178,119 +223,32 @@
          color: var(--dgray)
       }
 
-      summary small {
-         font-weight: 400;
-         color: var(--dgray)
-      }
-
-      .tag {
-         border: 1px solid var(--lgray);
-         color: var(--dgray);
-         font-weight: 500
-      }
-
-      h3 {
-         margin: 0;
-         font-size: 17px;
-         line-height: 1.3
-      }
-
-      .title {
-         margin: 3px 0 0;
-         font-size: 13.5px;
-         color: var(--dgray);
-         font-style: italic
-      }
-
       .sum {
-         margin: 10px 0;
-         font-size: 14px;
-         line-height: 1.5
-      }
-
-      .facts {
-         display: grid;
-         grid-template-columns: max-content 1fr;
-         gap: 4px 12px;
-         margin: 0 0 10px;
          font-size: 13px;
-         line-height: 1.45
+         line-height: 1.45;
+         margin: 6px 0 10px
       }
 
-      .facts dt {
-         font-weight: 600
-      }
-
-      .facts dd {
-         margin: 0
-      }
-
-      .facts a,
-      .rel a,
-      .links a,
-      .help a {
-         color: var(--teal);
-         font-weight: 600;
-         text-decoration: none
-      }
-
-      .facts a:hover,
-      .rel a:hover,
-      .links a:hover,
-      .help a:hover {
-         text-decoration: underline
-      }
-
-      .rel {
-         margin: 0 0 10px;
-         padding: 0;
-         list-style: none;
-         font-size: 13px
-      }
-
-      .rel li:before {
-         content: "↪ ";
-         color: var(--dgray)
-      }
-
-      details {
-         margin: 0 0 8px;
-         border: 1px solid var(--lgray);
-         border-radius: 4px
-      }
-
-      summary {
-         cursor: pointer;
-         padding: 7px 10px;
-         font-size: 13px;
-         font-weight: 600;
-         background: #fafafa
-      }
-
-      details[open] summary {
-         border-bottom: 1px solid var(--lgray)
-      }
-
-      details .txt {
-         padding: 8px 12px;
-         font-size: 13px;
-         line-height: 1.55
-      }
-
-      details .txt p {
-         margin: 0 0 8px
-      }
-
-      details .txt p:last-child {
-         margin: 0
-      }
-
-      .links {
-         display: flex;
-         flex-wrap: wrap;
-         gap: 6px 14px;
+      .btn {
+         align-self: flex-start;
+         white-space: nowrap;
+         margin-top: auto !important;
+         display: inline-flex;
+         align-items: center;
+         gap: 5px;
          margin-top: 10px;
-         font-size: 12.5px
+         font-size: 12.5px;
+         font-weight: 600;
+         color: var(--teal);
+         text-decoration: none;
+         border: 1px solid var(--teal);
+         border-radius: 4px;
+         padding: 4px 10px
+      }
+
+      .btn:hover {
+         background: var(--teal);
+         color: #fff
       }
 
       .totop {
@@ -301,47 +259,11 @@
          margin-top: 8px
       }
 
-      .help {
-         border: 1px solid var(--lgray);
-         border-radius: 4px;
-         padding: 12px 16px;
-         font-size: 13.5px;
-         line-height: 1.55
-      }
-
-      .help dl {
-         margin: 0
-      }
-
-      .help dt {
-         font-weight: 600;
-         margin-top: 8px
-      }
-
-      .help dt:first-child {
-         margin-top: 0
-      }
-
-      .help dd {
-         margin: 2px 0 0
-      }
-
-      .credits {
-         font-size: 12.5px;
-         color: var(--dgray);
-         font-style: italic;
-         line-height: 1.6
-      }
-
-      .credits p {
-         margin: 0
-      }
-
-      .credits a {
-         color: var(--teal);
-         font-style: normal;
-         font-weight: 600;
-         text-decoration: none
+      .map {
+         width: 100%;
+         height: 880px;
+         border: 0;
+         display: block
       }
 
       .err {
@@ -352,12 +274,18 @@
       }
 
       @media (max-width:500px) {
-         .facts {
-            grid-template-columns: 1fr
+         .grid {
+            grid-template-columns: repeat(2, 1fr)
          }
 
-         .facts dd {
-            margin-bottom: 4px
+         .map {
+            height: 960px
+         }
+      }
+
+      @media (max-width:340px) {
+         .grid {
+            grid-template-columns: 1fr
          }
       }
    </style>
@@ -366,7 +294,14 @@
 <body>
    <div id="page"></div>
    <div class="wrap">
-      <div id="head"></div>
+      <figure class="quote">
+         <p>Voice-cloning is outpacing the law as technologists hone previously clunky voice generators into models
+            capable of emulating the subtlest pauses and breathing of human intonation.</p>
+         <p class="by">— <a
+               href="https://www.theguardian.com/technology/2024/nov/19/ai-cloning-of-celebrity-voices-outpacing-the-law-experts-warn"
+               target="_blank" rel="noopener">The Guardian</a>, <em>AI cloning of celebrity voices outpacing the law,
+               experts warn</em> (Nov 2024)</p>
+      </figure>
       <nav id="top">
          <div class="chips" id="chips"></div>
       </nav>
@@ -374,152 +309,88 @@
          <p class="err">Loading…</p>
       </main>
    </div>
-   <script src="../../../assets/sheet.js"></script>
+   <script src="../../assets/sheet.js"></script>
    <script>
-      /* Data comes from the Google Sheet (tabs Federal_Bills + Federal_Page), copied into
-         bills.csv and page.csv by the GitHub workflow. Only bills with Show = TRUE appear.
-         Each bill box gets id = its Order number, so links like ...#2 open bill 2. */
+      /* Data comes from the Google Sheet (tabs Resources + Sections), copied into
+         resources.csv and sections.csv by the GitHub workflow. Only rows with Show = TRUE appear. */
+      const SHORT = {
+         "Overall Legislation Sources": "Overall Sources", "Federal Legislation (Passed)": "Federal: Passed",
+         "Federal Legislation (In Consideration)": "Federal: In Consideration", "State Legislation Databases": "State Databases",
+         "Heat Maps": "Heat Maps", "Maryland General Assembly": "Maryland", "Hearings & Reports": "Hearings & Reports",
+         "Agency Programs": "Agency Programs", "Opinion Pieces to Policymakers": "Opinion Pieces"
+      };
+      const MAP_URL = "heatmap/";
       const yes = v => /^(true|yes|1|✓)$/i.test(v);
-      const GROUPS = [
-         { name: "Law", id: "laws", heading: "Laws in effect", chip: "Laws in effect", intro: "" },
-         { name: "Advancing", id: "advancing", heading: "Advancing in Congress", chip: "Advancing",
-           intro: "These bills have moved past the first step (being sent to a committee) but are not law yet." },
-         { name: "Introduced", id: "introduced", heading: "Introduced, no action yet", chip: "Introduced",
-           intro: "These bills were introduced and sent to a committee, with no further action so far." }
-      ];
-      /* "Label | address" lines (Other links, Related) -> [label, address] */
-      const pairs = s => (s || "").split(/\n+/).map(l => l.trim()).filter(Boolean).map(l => {
-         const i = l.lastIndexOf("|"); return i < 0 ? [l, ""] : [l.slice(0, i).trim(), l.slice(i + 1).trim()];
-      });
-      const ext = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
-      const paras = s => s.split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join("");
-      /* status colour: law = teal, not passed = grey, anything else (moving) = gold outline */
-      const stClass = (s, g) => /^law$/i.test(g) || /^law$/i.test(s) ? "law" : /not passed|dead|failed/i.test(s) ? "np" : "cong";
-
-      function bill(r) {
-         const c = stClass(r.Status, r.Group), law = c === "law";
-         const tags = (r.Year ? `<span class="yr">${esc(r.Year)}</span>` : "") +
-            (r.Status ? `<span class="st ${c}">${esc(r.Status)}</span>` : "") +
-            (r["Public Law"] ? `<span class="tag">${esc(r["Public Law"])}</span>` : "") +
-            (r.Topic ? `<span class="tag">Topic: ${esc(r.Topic)}</span>` : "");
-         let facts = "";
-         if (r["Status detail"]) facts += `<dt>Status</dt><dd>${esc(r["Status detail"])}</dd>`;
-         if (r["Last action"]) facts += `<dt>Last action</dt><dd>${r["Last action link"] ? ext(r["Last action link"], r["Last action"]) : esc(r["Last action"])}</dd>`;
-         if (r["Takes effect"]) facts += `<dt>Takes effect</dt><dd>${esc(r["Takes effect"])}</dd>`;
-         const rel = pairs(r.Related).map(([t, h]) => `<li>${/^#/.test(h) ? `<a href="${esc(h)}">${esc(t)}</a>` : h ? ext(h, t) : esc(t)}</li>`).join("");
-         const more = (label, text) => text ? `<details><summary>${label}</summary><div class="txt">${paras(text)}</div></details>` : "";
-         const links = [];
-         if (r["Bill page link"]) links.push(ext(r["Bill page link"], "Bill page on Congress.gov"));
-         if (r["Bill text link"]) links.push(ext(r["Bill text link"], law ? "Law text" : "Bill text"));
-         pairs(r["Other links"]).forEach(([t, h]) => { if (h) links.push(ext(h, t)); });
-         const src = r["Summary source"] ? ` <small>(source: ${esc(r["Summary source"])})</small>` : "";
-         return `<article class="bill${law ? "" : " np"}" id="${esc(r.Order)}">` +
-            `<div class="tags">${tags}</div>` +
-            `<h3>${esc(r.Bill)}</h3>` +
-            (r.Number ? `<p class="title">${esc(r.Number)}</p>` : "") +
-            (r["Plain summary"] ? `<p class="sum">${esc(r["Plain summary"])}</p>` : "") +
-            (facts ? `<dl class="facts">${facts}</dl>` : "") +
-            (rel ? `<ul class="rel">${rel}</ul>` : "") +
-            more("Official purpose (from the bill)", r["Official purpose"]) +
-            more("Detailed summary" + src, r["Detailed summary"]) +
-            (links.length ? `<div class="links">${links.join("")}</div>` : "") +
-            `<a class="totop" href="#page">↑ Back to top</a></article>`;
+      const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      /* status colour: Law = teal, Not passed = grey, anything still moving (In Congress, Passed Senate…) = gold outline */
+      function status(s) { if (!s) return ""; const c = /^law$/i.test(s.trim()) ? "law" : /not passed|dead|failed/i.test(s) ? "np" : "cong"; return `<span class="st ${c}">${esc(s)}</span>`; }
+      function card(r) {
+         const tags = (r.Year ? `<span class="yr">${esc(r.Year)}</span>` : "") + status(r.Status);
+         return `<div class="card">${tags ? `<div class="tags">${tags}</div>` : ""}<span class="tt">${esc(r.Title)}</span>` +
+            (r.Source ? `<p class="meta"><i>${esc(r.Source)}</i></p>` : "") + (r.Summary ? `<p class="sum">${esc(r.Summary)}</p>` : "") +
+            (r.Link ? `<a class="btn" href="${esc(r.Link)}" target="_blank" rel="noopener">Read more →</a>` : "") + `</div>`;
       }
-
-      /* draws the page from the two tabs: b = Federal_Bills, p = Federal_Page */
-      let jumped = false;
-      function show([b, p]) {
-         const bills = parseCSV(b).filter(x => yes(x.Show)).sort((x, y) => (+x.Order || 99) - (+y.Order || 99));
-         const page = parseCSV(p);
-         const one = s => (page.find(x => x.Section === s) || {}).Text || "";
-         const many = s => page.filter(x => x.Section === s);
-         if (one("Page title")) document.title = one("Page title") + " – CISAAD";
-
-         /* summary at the top: bill names in the Intro become jump links
-            (the full name, or the short name in brackets, e.g. "IOGAN Act") */
-         let lead = esc(one("Intro"));
-         bills.forEach(r => {
-            const names = [r.Bill.replace(/\s*\(.*\)\s*$/, ""), ((r.Bill.match(/\(([^)]+)\)/) || [])[1] || "")].filter(Boolean);
-            for (const n of names) {
-               const k = esc(n);
-               if (k && lead.includes(k) && !lead.includes(`>${k}<`)) { lead = lead.replace(k, `<a href="#${esc(r.Order)}">${k}</a>`); break; }
-            }
+      /* Two places to read the data from:
+         1) fast: sections.csv + resources.csv next to this page (copied from the sheet every hour)
+         2) fresh: the live Google Sheet tabs ("Publish to web" CSV links) */
+      const SNAPSHOT = ["sections.csv", "resources.csv"];
+      const LIVE = [
+         "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2suSZ1M0V5ZMXRGAGfeJ0ZSsolg9AOVT8mW8821HnAH1PdCytsKkPYhbazZzhM6h1H67cRsOt9EL-/pub?gid=355640421&single=true&output=csv",
+         "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2suSZ1M0V5ZMXRGAGfeJ0ZSsolg9AOVT8mW8821HnAH1PdCytsKkPYhbazZzhM6h1H67cRsOt9EL-/pub?gid=1692809070&single=true&output=csv"
+      ];
+      /* draws the page from the two tabs: s = Sections, r = Resources */
+      function show([s, r]) {
+         const secs = parseCSV(s).filter(x => yes(x.Show)).sort((a, b) => (+a.Order || 99) - (+b.Order || 99));
+         const res = parseCSV(r).filter(x => yes(x.Show));
+         let chips = `<a href="https://cisaad.umbc.edu/wp-content/uploads/sites/762/2024/12/Deepfake-Legislation-Policies-2.svg" target="_blank" rel="noopener">Policies Summary ↗</a>`, html = "";
+         secs.forEach(sec => {
+            const id = slug(sec.Section), items = res.filter(x => x.Section === sec.Section).sort((a, b) => (+a.Order || 99) - (+b.Order || 99));
+            const isMap = sec.Section === "Heat Maps", n = isMap ? "" : items.length;
+            if (!isMap && !items.length && !sec.Intro) return;
+            chips += `<a href="#${id}">${esc(SHORT[sec.Section] || sec.Section)}${n !== "" ? ` <small>${n}</small>` : ""}</a>`;
+            const head = sec["Heading Link"] ? `<a href="${esc(sec["Heading Link"])}" target="_blank" rel="noopener">${esc(sec.Heading || sec.Section)}</a>` : esc(sec.Heading || sec.Section); html += `<section id="${id}"><h2>${head}${n !== "" ? ` <small>(${n})</small>` : ""}</h2>` +
+               (sec.Intro && !isMap ? `<p class="intro">${esc(sec.Intro)}</p>` : "") +
+               (isMap ? `<iframe class="map" src="${MAP_URL}" title="US AI and deepfake legislation heat maps"></iframe>` : `<div class="grid">${items.map(card).join("")}</div>`) +
+               `<a class="totop" href="#page">↑ Back to top</a></section>`;
          });
-         document.getElementById("head").innerHTML = (lead ? `<p class="lead">${lead}</p>` : "") +
-            (one("Last checked") ? `<p class="checked">Last checked against Congress.gov: ${esc(one("Last checked"))}</p>` : "");
-
-         let chips = "", html = "";
-         GROUPS.forEach(g => {
-            const items = bills.filter(x => x.Group === g.name);
-            if (!items.length) return;
-            chips += `<a href="#${g.id}">${g.chip} <small>${items.length}</small></a>`;
-            html += `<section id="${g.id}"><h2>${g.heading} <small>(${items.length})</small></h2>` +
-               (g.intro ? `<p class="intro">${g.intro}</p>` : "") + items.map(bill).join("") + `</section>`;
-         });
-
-         const terms = many("Glossary");
-         if (terms.length) {
-            chips += `<a href="#key-terms">Key terms</a>`;
-            html += `<section id="key-terms"><h2>Key terms</h2><div class="help"><dl>` +
-               terms.map(t => `<dt>${esc(t.Label)}</dt><dd>${esc(t.Text)}</dd>`).join("") +
-               `</dl></div><a class="totop" href="#page">↑ Back to top</a></section>`;
-         }
-         const help = many("Help");
-         if (help.length) {
-            chips += `<a href="#follow">How to follow a bill</a>`;
-            html += `<section id="follow"><h2>How to follow a bill yourself</h2><div class="help"><dl>` +
-               help.map(t => `<dt>${t.Link ? ext(t.Link, t.Label) : esc(t.Label)}</dt><dd>${esc(t.Text)}</dd>`).join("") +
-               `</dl></div><a class="totop" href="#page">↑ Back to top</a></section>`;
-         }
-         const cred = many("Credits");
-         if (cred.length) html += `<footer class="credits">` +
-            cred.map(c => `<p>${c.Link ? ext(c.Link, c.Text || c.Label) : esc(c.Text)}</p>`).join("") + `</footer>`;
-
          document.getElementById("chips").innerHTML = chips;
          document.getElementById("content").innerHTML = html;
-         if (!jumped) { jumped = true; jumpFromCard(); }
+         /* The map page is on the same site, so its frame can be sized to fit its content (no inner scrollbar). */
+         const mf = document.querySelector("iframe.map");
+         if (mf) mf.addEventListener("load", () => {
+            try {
+               const d = mf.contentDocument, fit = () => { mf.style.height = Math.ceil(d.body.getBoundingClientRect().height) + "px"; };
+               fit(); new ResizeObserver(fit).observe(d.body);
+            } catch (e) { }
+         });
       }
-
-      /* Opening the right bill. The main page saves which bill was clicked (localStorage,
-         key "cisaad-jump"), because WordPress cannot pass #2 into this iframe.
-         If the page is opened directly (e.g. ...federal/#2), the address is used instead. */
-      function goTo(id) {
-         const el = document.getElementById(id); if (!el) return;
-         el.scrollIntoView({ behavior: "smooth", block: "start" });
-         el.classList.add("hit"); setTimeout(() => el.classList.remove("hit"), 2500);
-      }
-      function jumpFromCard() {
-         let id = location.hash.slice(1);
-         try {
-            const j = JSON.parse(localStorage.getItem("cisaad-jump") || "null");
-            if (j && /federal/i.test(j.path) && Date.now() - j.t < 60000) { id = j.hash; localStorage.removeItem("cisaad-jump"); }
-         } catch (e) { }
-         if (id) setTimeout(() => goTo(id), 150);
-      }
-
+      /* 1) the saved copies next to this page, 2) the live Google Sheet (see assets/sheet.js) */
       loadSheets({
-         snapshot: ["bills.csv", "page.csv"],
-         live: [
-            "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2suSZ1M0V5ZMXRGAGfeJ0ZSsolg9AOVT8mW8821HnAH1PdCytsKkPYhbazZzhM6h1H67cRsOt9EL-/pub?gid=1892616152&single=true&output=csv",
-            "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ2suSZ1M0V5ZMXRGAGfeJ0ZSsolg9AOVT8mW8821HnAH1PdCytsKkPYhbazZzhM6h1H67cRsOt9EL-/pub?gid=1612968770&single=true&output=csv"
-         ],
+         snapshot: SNAPSHOT, live: LIVE,
          /* the two tabs can arrive in any order: tell them apart by their header row */
          check: texts => {
-            const b = texts.find(t => /^Order,Show,Group,Bill,Number/.test(headerOf(t))), p = texts.find(t => /^Section,Label,Text,Link/.test(headerOf(t)));
-            if (!b || !p) throw new Error("unexpected CSV");
-            return [b, p];
+            const s = texts.find(t => /^Section,Order,Heading/.test(headerOf(t))), r = texts.find(t => /^Section,Order,Source,Title/.test(headerOf(t)));
+            if (!s || !r) throw new Error("unexpected CSV");
+            return [s, r];
          },
          show: show,
          fail: () => { document.getElementById("content").innerHTML = '<p class="err">Could not load the data. Please try again later.</p>'; }
       });
-
-      /* Jump links inside the page: the page sits in a tall iframe on WordPress, so normal
-         #links cannot scroll the WordPress page. scrollIntoView() does. */
+      /* Jump links: the page sits in a tall iframe on WordPress, so normal #links cannot scroll
+         the WordPress page. scrollIntoView() does, so chips and "Back to top" use it. */
       document.addEventListener("click", e => {
          const a = e.target.closest('a[href^="#"]'); if (!a) return;
-         const id = a.getAttribute("href").slice(1); if (!document.getElementById(id)) return;
-         e.preventDefault();
-         if (id === "page") document.getElementById(id).scrollIntoView({ behavior: "smooth", block: "start" }); else goTo(id);
+         const el = document.getElementById(a.getAttribute("href").slice(1)); if (!el) return;
+         e.preventDefault(); el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      /* Remember which card was clicked, so a detail page (e.g. Maryland) can open at that item.
+         WordPress cannot pass #2 into the detail page's iframe, so it is saved in the browser. */
+      document.addEventListener("click", e => {
+         const a = e.target.closest("a.btn"); if (!a) return;
+         try {
+            const u = new URL(a.href);
+            if (u.hash) localStorage.setItem("cisaad-jump", JSON.stringify({ path: u.pathname, hash: u.hash.slice(1), t: Date.now() }));
+         } catch (err) { }
       });
    </script>
 </body>
