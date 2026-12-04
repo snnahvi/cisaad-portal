@@ -498,7 +498,7 @@
             const j = JSON.parse(localStorage.getItem("cisaad-jump") || "null");
             if (j && /federal/i.test(j.path) && Date.now() - j.t < 60000) { id = j.hash; localStorage.removeItem("cisaad-jump"); }
          } catch (e) { }
-         if (id) setTimeout(() => goTo(id), 150);
+         if (id) { setTimeout(() => goTo(id), 150); setTimeout(() => goTo(id), 1200); }
       }
 
       loadSheets({

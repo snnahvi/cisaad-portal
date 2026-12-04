@@ -482,7 +482,7 @@
             localStorage.removeItem("cisaad-jump");
             if (j && (/maryland/i.test(j.path) || j.path === "/") && Date.now() - j.t < 60000) id = j.hash;
          } catch (e) { }
-         if (id) setTimeout(() => goTo(id), 150);
+         if (id) { setTimeout(() => goTo(id), 150); setTimeout(() => goTo(id), 1200); }
       }
 
       loadSheets({
