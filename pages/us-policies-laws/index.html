@@ -386,7 +386,7 @@
       /* Remember which card was clicked, so a detail page (e.g. Maryland) can open at that item.
          WordPress cannot pass #2 into the detail page's iframe, so it is saved in the browser. */
       document.addEventListener("click", e => {
-         const a = e.target.closest("a.btn"); if (!a) return;
+         const a = e.target.closest("a.btn, h2 a"); if (!a) return;
          try {
             const u = new URL(a.href);
             if (u.hash) localStorage.setItem("cisaad-jump", JSON.stringify({ path: u.pathname, hash: u.hash.slice(1), t: Date.now() }));
