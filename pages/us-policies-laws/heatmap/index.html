@@ -447,6 +447,78 @@
         height: 300px
       }
     }
+
+    /* how to cite */
+    .cite {
+      max-width: 720px;
+      margin: 12px auto 0;
+      border-left: 3px solid var(--gold);
+      background: #f7f7f7
+    }
+
+    .cite summary {
+      cursor: pointer;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    .cite-body {
+      padding: 0 12px 12px
+    }
+
+    .cite-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 8px
+    }
+
+    .cite-tabs button {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border: 1px solid var(--lgray);
+      background: #fff;
+      cursor: pointer;
+      border-radius: 3px
+    }
+
+    .cite-tabs button[aria-pressed="true"] {
+      background: var(--black);
+      color: var(--gold);
+      border-color: var(--black)
+    }
+
+    .cite-text {
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 8px;
+      white-space: pre-wrap
+    }
+
+    .cite-text.code {
+      font-family: monospace;
+      font-size: 12px;
+      background: #fff;
+      padding: 8px;
+      border: 1px solid var(--lgray)
+    }
+
+    .cite-copy {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border: 1px solid var(--black);
+      background: #fff;
+      cursor: pointer;
+      border-radius: 3px
+    }
+
+    .cite-copy:hover {
+      background: var(--gold)
+    }
   </style>
 </head>
 
@@ -464,7 +536,9 @@
         <button data-k="deepfake" aria-pressed="false">Deepfake Regulation</button>
       </div>
       <h3 id="title"></h3>
-      <div id="map"><p class="empty" id="loading">Loading map…</p></div>
+      <div id="map">
+        <p class="empty" id="loading">Loading map…</p>
+      </div>
 
       <div class="decode">
         <div class="lbl">How to read a bill</div>
@@ -492,8 +566,24 @@
           </div>
         </div>
       </div>
-      <div class="src">Data: NCSL legislative database, last updated Sept 1, 2026 · Heat maps by Henry
-        Sonti<!-- · <a href="DATASET_LINK" target="_blank" rel="noopener">View the full dataset</a> --></div>
+      <div class="src">Data: NCSL legislative database, last updated Sept 1, 2026<br>
+        Content by Henry Sonti, Nehal Naqvi, and Natalie Ringdahl · Data cleaning and web version by Sana Nahvi ·
+        Supervised by Dr. Christine Mallinson · CISAAD,
+        UMBC<!-- · <a href="DATASET_LINK" target="_blank" rel="noopener">View the full dataset</a> --></div>
+
+      <details class="cite">
+        <summary>How to cite this map</summary>
+        <div class="cite-body">
+          <div class="cite-tabs">
+            <button type="button" data-f="apa" aria-pressed="true">APA</button>
+            <button type="button" data-f="mla" aria-pressed="false">MLA</button>
+            <button type="button" data-f="chicago" aria-pressed="false">Chicago</button>
+            <button type="button" data-f="bibtex" aria-pressed="false">BibTeX</button>
+          </div>
+          <div id="citeText" class="cite-text"></div>
+          <button type="button" class="cite-copy" id="citeCopy">Copy citation</button>
+        </div>
+      </details>
     </div>
 
     <div id="detail">
@@ -511,7 +601,8 @@
       <div class="key2"><span><i class="dot on"></i>Deepfake law</span><span><i class="dot"></i>Other AI law</span>
       </div>
       <div id="dlist"></div>
-      <div class="src">Data: NCSL legislative database, last updated Sept 1, 2026 · Heat maps by Henry Sonti</div>
+      <div class="src">Data: NCSL legislative database, last updated Sept 1, 2026 · Content by Henry Sonti, Nehal Naqvi,
+        and Natalie Ringdahl · Web version by Sana Nahvi</div>
     </div>
 
   </div>
@@ -522,7 +613,7 @@
        The numbers and bill lists are filled in from the Google Sheet by fillMap(). */
     const FONT = "Inter, Arial, sans-serif";
     const SCALE = [[0, "rgb(255,255,204)"], [0.125, "rgb(255,237,160)"], [0.25, "rgb(254,217,118)"], [0.375, "rgb(254,178,76)"],
-      [0.5, "rgb(253,141,60)"], [0.625, "rgb(252,78,42)"], [0.75, "rgb(227,26,28)"], [0.875, "rgb(189,0,38)"], [1, "rgb(128,0,38)"]];
+    [0.5, "rgb(253,141,60)"], [0.625, "rgb(252,78,42)"], [0.75, "rgb(227,26,28)"], [0.875, "rgb(189,0,38)"], [1, "rgb(128,0,38)"]];
     /* one map layer; the AI map and the deepfake map differ only in the legend title and which one is visible */
     const layer = (title, visible) => ({
       type: "choropleth", locationmode: "USA-states", visible: visible, colorscale: SCALE,
@@ -583,19 +674,19 @@
       fail: () => { $("map").innerHTML = '<p class="empty">The map data could not be loaded. Please refresh the page.</p>'; }
     });
     function start() {
-    /* States with written summaries can be clicked for details (for now: Maryland) */
-    CLICKABLE = Object.keys(BILLS).filter(st => BILLS[st].some(b => b.s));
-    f.data.forEach(t => { t.customdata = t.customdata.map((c, i) => CLICKABLE.includes(t.locations[i]) ? c + "<br><i>Click for details</i>" : c); });
-    if (!ready) $("map").innerHTML = "";
-    (ready ? Plotly.react : Plotly.newPlot)("map", f.data, f.layout, { topojsonURL: "./", responsive: true, displayModeBar: false, scrollZoom: false });
-    pick(document.querySelector('.tabs button[aria-pressed="true"]').dataset.k);
-    if (!ready) {
-      document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
-        document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-pressed", x === b)); pick(b.dataset.k);
-      });
-      $("map").on("plotly_click", e => { const st = e.points[0].location; if (CLICKABLE.includes(st)) open(st); });
-      ready = true;
-    }
+      /* States with written summaries can be clicked for details (for now: Maryland) */
+      CLICKABLE = Object.keys(BILLS).filter(st => BILLS[st].some(b => b.s));
+      f.data.forEach(t => { t.customdata = t.customdata.map((c, i) => CLICKABLE.includes(t.locations[i]) ? c + "<br><i>Click for details</i>" : c); });
+      if (!ready) $("map").innerHTML = "";
+      (ready ? Plotly.react : Plotly.newPlot)("map", f.data, f.layout, { topojsonURL: "./", responsive: true, displayModeBar: false, scrollZoom: false });
+      pick(document.querySelector('.tabs button[aria-pressed="true"]').dataset.k);
+      if (!ready) {
+        document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+          document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-pressed", x === b)); pick(b.dataset.k);
+        });
+        $("map").on("plotly_click", e => { const st = e.points[0].location; if (CLICKABLE.includes(st)) open(st); });
+        ready = true;
+      }
     }
     function pick(k) { $("title").textContent = TITLES[k]; Plotly.restyle("map", { visible: k === "ai" ? [true, false] : [false, true] }); }
     function open(st) {
@@ -619,6 +710,36 @@
       $("main").style.display = "none"; $("detail").style.display = "block"; $("detail").scrollIntoView({ block: "start" });
     }
     $("back").onclick = () => { $("detail").style.display = "none"; $("main").style.display = "block"; Plotly.Plots.resize("map"); $("main").scrollIntoView({ block: "start" }); };
+  </script>
+  <script>
+    /* How to cite: one citation per format. The page link is written once in CITE_URL. */
+    (function () {
+      const CITE_URL = "https://cisaad.umbc.edu/us-policies-laws/";
+      const TITLE = "AI and Deepfake Legislation Heat Maps: United States, 2024–Sept 2026";
+      const ORG = "Community Infrastructure to Strengthen AI for Audio Deepfake analysis (CISAAD), University of Maryland, Baltimore County";
+      const CITES = {
+        apa: `Sonti, H., Naqvi, N., & Ringdahl, N. (2026). <i>AI and deepfake legislation heat maps: United States, 2024–Sept 2026</i>. ${ORG}. ${CITE_URL}`,
+        mla: `Sonti, Henry, et al. "${TITLE}." <i>${ORG}</i>, 2026, ${CITE_URL.replace("https://", "")}.`,
+        chicago: `Sonti, Henry, Nehal Naqvi, and Natalie Ringdahl. "${TITLE}." ${ORG}, 2026. ${CITE_URL}.`,
+        bibtex: `@misc{sonti2026heatmaps,\n  author = {Sonti, Henry and Naqvi, Nehal and Ringdahl, Natalie},\n  title = {AI and Deepfake Legislation Heat Maps: United States, 2024--Sept 2026},\n  howpublished = {${ORG}},\n  year = {2026},\n  url = {${CITE_URL}}\n}`
+      };
+      const box = document.getElementById("citeText");
+      const tabs = document.querySelectorAll(".cite-tabs button");
+      function showCite(k) {
+        if (k === "bibtex") { box.textContent = CITES.bibtex; box.classList.add("code"); }
+        else { box.innerHTML = CITES[k]; box.classList.remove("code"); }
+        tabs.forEach(t => t.setAttribute("aria-pressed", t.dataset.f === k));
+      }
+      tabs.forEach(t => t.onclick = () => showCite(t.dataset.f));
+      showCite("apa");
+      document.getElementById("citeCopy").onclick = function () {
+        const btn = this;
+        navigator.clipboard.writeText(box.innerText).then(() => {
+          btn.textContent = "Copied";
+          setTimeout(() => btn.textContent = "Copy citation", 1500);
+        }).catch(() => btn.textContent = "Select and copy the text above");
+      };
+    })();
   </script>
 </body>
 
