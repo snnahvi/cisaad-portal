@@ -1,0 +1,41 @@
+# Copies the live Detection Tools Google Sheet (CSV) into pages/detection-tools/tools.csv
+# every hour, so the page can show the list instantly.
+# You can also run it by hand: GitHub -> Actions -> "Update detection tools data" -> Run workflow.
+name: Update detection tools data
+
+on:
+  schedule:
+    - cron: "37 * * * *"   # every hour, at minute 37 (UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    # only run in the repo that hosts the page on GitHub Pages
+    if: github.repository == 'snnahvi/cisaad-portal'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Download the sheet
+        env:
+          SHEET_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTM2T8iXbX4WL_orSvzpSksDAcjqmL3FGI4fDY2vDjhSxxAKN9vxrWHt4v-z45CziP2hms9kCIgapvW/pub?gid=151965058&single=true&output=csv"
+        run: |
+          curl -sSL --fail "$SHEET_CSV_URL" -o /tmp/tools.csv
+          # safety check: only replace the snapshot if the download looks like the tools tab
+          head -c 4 /tmp/tools.csv | grep -q "Name" || { echo "Download does not look like the tools tab"; exit 1; }
+          cp /tmp/tools.csv pages/detection-tools/tools.csv
+
+      - name: Save if changed
+        run: |
+          if git diff --quiet -- pages/detection-tools/tools.csv; then
+            echo "No changes in the sheet."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add pages/detection-tools/tools.csv
+            git commit -m "Update detection tools data from Google Sheet"
+            git push
+          fi

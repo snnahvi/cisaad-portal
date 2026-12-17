@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detection Tools | CISAAD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ===== UMBC brand colors ===== */
+        :root {
+            --gold: #FDB515;
+            --black: #000000;
+            --teal: #007176;
+            --light-gray: #c7c8ca;
+            --dark-gray: #636466;
+            --bg-soft: #f4f4f4;
+            --radius: 8px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            padding: 4px 4px 32px;
+            font-family: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+            color: var(--black);
+            background: #fff;
+            line-height: 1.55;
+            font-size: 16px;
+        }
+
+        a {
+            color: var(--teal)
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible {
+            outline: 3px solid var(--gold);
+            outline-offset: 2px
+        }
+
+        /* ===== Intro ===== */
+        .intro p {
+            margin: 0 0 10px
+        }
+
+        .credit {
+            color: var(--dark-gray);
+            font-size: .9rem
+        }
+
+        /* ===== Disclaimer + suggest ===== */
+        .notice {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            background: var(--bg-soft);
+            border-left: 5px solid var(--gold);
+            border-radius: var(--radius);
+            padding: 14px 18px;
+            margin: 18px 0 22px;
+        }
+
+        .notice p {
+            margin: 0;
+            flex: 1 1 320px;
+            font-size: .92rem
+        }
+
+        .notice strong {
+            display: block;
+            margin-bottom: 2px
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            font: inherit;
+            font-weight: 700;
+            font-size: .9rem;
+            text-decoration: none;
+            padding: 9px 16px;
+            border-radius: 6px;
+            border: 2px solid var(--black);
+            cursor: pointer;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--black);
+            border-color: var(--gold)
+        }
+
+        .btn-gold:hover {
+            background: #e9a50f;
+            border-color: #e9a50f
+        }
+
+        .btn-dark {
+            background: var(--black);
+            color: #fff
+        }
+
+        .btn-dark:hover {
+            background: #222
+        }
+
+        /* ===== Toolbar: filters + search ===== */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .chip {
+            font: inherit;
+            font-size: .9rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 2px solid var(--black);
+            background: #fff;
+            color: var(--black);
+        }
+
+        .chip .count {
+            font-weight: 400;
+            opacity: .75;
+            margin-left: 4px
+        }
+
+        .chip[aria-pressed="true"] {
+            background: var(--black);
+            color: var(--gold)
+        }
+
+        .chip[aria-pressed="true"] .count {
+            opacity: 1
+        }
+
+        .search {
+            flex: 0 1 260px;
+            font: inherit;
+            font-size: .92rem;
+            padding: 8px 12px;
+            border: 2px solid var(--light-gray);
+            border-radius: 6px;
+        }
+
+        .search:focus {
+            border-color: var(--black)
+        }
+
+        .status {
+            font-size: .88rem;
+            color: var(--dark-gray);
+            margin: 6px 0 14px;
+            min-height: 1.2em
+        }
+
+        /* ===== Cards ===== */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--light-gray);
+            border-top: 4px solid var(--gold);
+            border-radius: var(--radius);
+            padding: 16px 18px;
+            background: #fff;
+        }
+
+        .card h3 {
+            margin: 0 0 8px;
+            font-size: 1.12rem;
+            font-weight: 800;
+            line-height: 1.3
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px
+        }
+
+        .tag {
+            font-size: .75rem;
+            font-weight: 600;
+            padding: 2px 9px;
+            border-radius: 999px;
+            border: 1.5px solid var(--teal);
+            color: var(--teal)
+        }
+
+        .tag.access {
+            border-color: var(--dark-gray);
+            color: var(--dark-gray)
+        }
+
+        .card p {
+            margin: 0 0 14px;
+            font-size: .92rem;
+            flex: 1
+        }
+
+        .card-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .ref {
+            font-size: .8rem;
+            color: var(--dark-gray)
+        }
+
+        .empty {
+            grid-column: 1/-1;
+            text-align: center;
+            padding: 30px;
+            background: var(--bg-soft);
+            border-radius: var(--radius)
+        }
+
+        mark {
+            background: #ffe9a8;
+            padding: 0 1px
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="intro">
+        <p>This page lists tools that can be used to detect AI-manipulated media in the form of audio, video, image, and
+            text. Most tools offer a demo or are publicly available.</p>
+        <p class="credit">Content in this section was developed by Tai Akinlosotu (High School Student) and supervised
+            by the faculty team.</p>
+    </section>
+
+    <div class="notice" role="note">
+        <p><strong>Disclaimer</strong>Tools listed on this page are provided for informational purposes only. CISAAD has
+            not tested or verified these tools and does not endorse any of them.</p>
+        <!-- TODO: put the Google Form link here -->
+        <a class="btn btn-gold" id="suggestBtn" href="FORM_URL" target="_blank" rel="noopener">＋ Suggest a tool</a>
+    </div>
+
+    <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filter by media type" id="filters"></div>
+        <input class="search" id="search" type="search" placeholder="Search tools…" aria-label="Search tools">
+    </div>
+    <div class="status" id="status" aria-live="polite"></div>
+    <div class="grid" id="grid"></div>
+
+    <script>
+        /* ========= SETTINGS ========= */
+        // Same kind of live CSV link you used for Publications (Tools tab of the Detection Tools sheet).
+        const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTM2T8iXbX4WL_orSvzpSksDAcjqmL3FGI4fDY2vDjhSxxAKN9vxrWHt4v-z45CziP2hms9kCIgapvW/pub?gid=151965058&single=true&output=csv";        // Snapshot copy in the repo (refreshed by GitHub Actions).
+        const SNAPSHOT_URL = "tools.csv";
+        const TYPES = ["Audio", "Video", "Image", "Text"];
+
+        /* ========= STATE ========= */
+        let tools = [];
+        let lastCsv = "";
+        let activeType = "All";
+        let query = "";
+
+        /* ========= CSV PARSER (handles quotes, commas, new lines) ========= */
+        function parseCSV(text) {
+            const rows = []; let row = [], cell = "", q = false;
+            for (let i = 0; i < text.length; i++) {
+                const c = text[i];
+                if (q) {
+                    if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+                    else if (c === '"') q = false;
+                    else cell += c;
+                } else if (c === '"') q = true;
+                else if (c === ',') { row.push(cell); cell = ""; }
+                else if (c === '\n' || c === '\r') {
+                    if (c === '\r' && text[i + 1] === '\n') i++;
+                    row.push(cell); rows.push(row); row = []; cell = "";
+                } else cell += c;
+            }
+            if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+            const head = (rows.shift() || []).map(h => h.trim().toLowerCase());
+            return rows
+                .filter(r => r.some(v => v.trim() !== ""))
+                .map(r => Object.fromEntries(head.map((h, i) => [h, (r[i] || "").trim()])));
+        }
+
+        /* ========= DATA ========= */
+        function toTools(csv) {
+            return parseCSV(csv)
+                .filter(r => ["true", "yes", "1", "x"].includes((r.show || "").toLowerCase()) && r.name)
+                .map(r => ({
+                    name: r.name,
+                    url: r.url,
+                    types: (r.types || "").split(/[,;]/).map(t => t.trim())
+                        .map(t => TYPES.find(T => T.toLowerCase() === t.toLowerCase())).filter(Boolean),
+                    desc: r.description || "",
+                    access: r.access || "",
+                    source: r.source || "",
+                    ref: r.ref || ""
+                }));
+        }
+
+        async function load(url, bust) {
+            const res = await fetch(bust ? url + (url.includes("?") ? "&" : "?") + "t=" + Date.now() : url, { cache: "no-store" });
+            if (!res.ok) throw new Error(res.status);
+            return res.text();
+        }
+
+        function apply(csv) {
+            if (!csv || csv === lastCsv) return;
+            const parsed = toTools(csv);
+            if (!parsed.length && tools.length) return; // don't wipe the page with a bad/empty response
+            lastCsv = csv; tools = parsed;
+            renderFilters(); render();
+        }
+
+        /* ========= RENDER ========= */
+        const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        function highlight(text) {
+            const safe = esc(text);
+            if (!query) return safe;
+            const q = esc(query).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            return safe.replace(new RegExp(q, "gi"), m => `<mark>${m}</mark>`);
+        }
+
+        function renderFilters() {
+            const box = document.getElementById("filters");
+            const opts = ["All", ...TYPES];
+            box.innerHTML = opts.map(t => {
+                const n = t === "All" ? tools.length : tools.filter(x => x.types.includes(t)).length;
+                return `<button class="chip" type="button" data-type="${t}" aria-pressed="${t === activeType}">${t}<span class="count">${n}</span></button>`;
+            }).join("");
+            box.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => setType(b.dataset.type)));
+        }
+
+        function setType(t) {
+            activeType = t;
+            document.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.type === t));
+            render();
+        }
+
+        function render() {
+            const q = query.toLowerCase();
+            const list = tools.filter(t =>
+                (activeType === "All" || t.types.includes(activeType)) &&
+                (!q || (t.name + " " + t.desc + " " + t.types.join(" ")).toLowerCase().includes(q))
+            );
+            const grid = document.getElementById("grid");
+            if (!list.length) {
+                grid.innerHTML = `<div class="empty">No tools match your search. Know a good one? <a href="${esc(document.getElementById("suggestBtn").href)}" target="_blank" rel="noopener">Suggest a tool</a>.</div>`;
+            } else {
+                grid.innerHTML = list.map(t => `
+      <article class="card">
+        <h3>${highlight(t.name)}</h3>
+        <div class="tags">
+          ${t.types.map(x => `<span class="tag">${x}</span>`).join("")}
+          ${t.access ? `<span class="tag access">${esc(t.access)}</span>` : ""}
+        </div>
+        <p>${highlight(t.desc)}</p>
+        <div class="card-foot">
+          ${!t.url ? "<span></span>"
+                        : /cisaad\.umbc\.edu/i.test(t.url)
+                            ? `<a class="btn btn-dark" href="${esc(t.url)}" target="_top">Learn more →<span style="position:absolute;left:-9999px"> about ${esc(t.name)}</span></a>`
+                            : `<a class="btn btn-dark" href="${esc(t.url)}" target="_blank" rel="noopener">Visit tool ↗<span style="position:absolute;left:-9999px"> ${esc(t.name)} (opens in new tab)</span></a>`}
+          ${t.source ? `<a class="ref" href="${esc(t.source)}" target="_blank" rel="noopener">Source</a>`
+                        : t.ref ? `<span class="ref">Ref. [${esc(t.ref)}]</span>` : ""}
+        </div>
+      </article>`).join("");
+            }
+            const label = activeType === "All" ? "tools" : `${activeType.toLowerCase()} tools`;
+            document.getElementById("status").textContent = `Showing ${list.length} ${label}${query ? ` matching “${query}”` : ""}`;
+        }
+
+        /* ========= START ========= */
+        document.getElementById("search").addEventListener("input", e => { query = e.target.value.trim(); render(); });
+
+        // Allow links like ...detection-tools/#audio from WordPress
+        const h = location.hash.replace("#", "").toLowerCase();
+        const fromHash = TYPES.find(t => t.toLowerCase() === h);
+        if (fromHash) activeType = fromHash;
+
+        (async () => {
+            try { apply(await load(SNAPSHOT_URL, true)); } catch (e) { /* snapshot missing: wait for live */ }
+            try { if (!SHEET_CSV_URL.startsWith("SHEET")) apply(await load(SHEET_CSV_URL, true)); } catch (e) { /* live sheet failed: keep snapshot */ }
+            if (!tools.length) document.getElementById("status").textContent = "Tools could not be loaded right now. Please try again later.";
+        })();
+    </script>
+</body>
+
+</html>
